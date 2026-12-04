@@ -143,7 +143,7 @@ export function Visualizer({ bytes, maxBits }: { bytes: Uint8Array; maxBits: num
       </div>
 
       <p className="mt-3 min-h-10 rounded-lg bg-surface-2 px-3 py-2 text-sm" aria-live="polite">
-        {current ? describe(current) : 'Press play or → to start. The dictionary already holds all 256 single bytes (codes 0–255).'}
+        {current ? describe(current) : 'Press play or the right arrow key to start. The dictionary already holds all 256 single bytes (codes 0-255).'}
       </p>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr_1.1fr]">
@@ -160,7 +160,7 @@ export function Visualizer({ bytes, maxBits }: { bytes: Uint8Array; maxBits: num
         <div>
           <h3 className="mb-2 text-xs font-medium uppercase tracking-wide text-faint">Output codes ({emitted.length})</h3>
           <div className="flex max-h-56 flex-wrap content-start gap-1 overflow-y-auto">
-            {emitted.length === 0 && <span className="text-sm text-faint">—</span>}
+            {emitted.length === 0 && <span className="text-sm text-faint">-</span>}
             {emitted.map((c, i) => (
               <span
                 key={i}
@@ -181,7 +181,7 @@ export function Visualizer({ bytes, maxBits }: { bytes: Uint8Array; maxBits: num
               <tbody>
                 {added.length === 0 && (
                   <tr>
-                    <td className="px-3 py-2 text-faint">—</td>
+                    <td className="px-3 py-2 text-faint">-</td>
                   </tr>
                 )}
                 {added.map((a, i) => (
