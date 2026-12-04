@@ -135,7 +135,7 @@ export default function App() {
   return (
     <div className="min-h-dvh">
       <header className="sticky top-0 z-20 border-b border-line bg-bg/80 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+        <div className="mx-auto flex h-14 max-w-6xl 2xl:max-w-7xl items-center justify-between px-4">
           <a href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
             <img src="/favicon.svg" alt="" className="size-7" width={28} height={28} />
             LZW Nerb
@@ -156,7 +156,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pb-16">
+      <main className="mx-auto max-w-6xl 2xl:max-w-7xl px-4 pb-16">
         <section className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 py-5">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
@@ -223,7 +223,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-6xl 2xl:max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             Made by <a className="font-medium text-fg hover:text-accent" href="https://github.com/NerbFox" target="_blank" rel="noreferrer">Nigel Sahl</a>
             {' · '}Open source (MIT)
@@ -355,7 +355,7 @@ function CompressPanel({
           </div>
 
           {file ? (
-            <div className="flex min-h-52 flex-1 items-center justify-between gap-3 px-4 py-6">
+            <div className="flex min-h-52 lg:min-h-[clamp(13rem,calc(100dvh-27rem),38rem)] flex-1 items-center justify-between gap-3 px-4 py-6">
               <div className="min-w-0">
                 <div className="truncate font-medium">{file.name}</div>
                 <div className="text-sm text-muted">{formatBytes(file.bytes.length)}</div>
@@ -371,7 +371,7 @@ function CompressPanel({
               onChange={(e) => setText(e.target.value)}
               spellCheck={false}
               placeholder="Type or paste text… or drop a file here"
-              className="block min-h-52 w-full flex-1 resize-none bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
+              className="block min-h-52 lg:min-h-[clamp(13rem,calc(100dvh-27rem),38rem)] w-full flex-1 resize-none bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
             />
           )}
           {fileError && <p role="alert" className="border-t border-line bg-danger-soft px-4 py-2 text-sm text-danger">{fileError}</p>}
@@ -541,7 +541,7 @@ function DecompressPanel({
           </div>
         </div>
         {file ? (
-          <div className="flex min-h-52 flex-1 items-center justify-between gap-3 px-4 py-6">
+          <div className="flex min-h-52 lg:min-h-[clamp(13rem,calc(100dvh-27rem),38rem)] flex-1 items-center justify-between gap-3 px-4 py-6">
             <div className="min-w-0">
               <div className="truncate font-medium">{file.name}</div>
               <div className="text-sm text-muted">{formatBytes(file.bytes.length)}</div>
@@ -557,7 +557,7 @@ function DecompressPanel({
             onChange={(e) => setText(e.target.value)}
             spellCheck={false}
             placeholder="Paste binary codes (001010100 001001111 …), decimal codes (84 79 66 …) or Base64 of a .lzw file"
-            className="block min-h-52 w-full flex-1 resize-none bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
+            className="block min-h-52 lg:min-h-[clamp(13rem,calc(100dvh-27rem),38rem)] w-full flex-1 resize-none bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
           />
         )}
       </Card>
