@@ -73,7 +73,7 @@ function readFile(file: File): Promise<Uint8Array> {
 }
 
 function clip(s: string) {
-  return s.length > DISPLAY_LIMIT ? s.slice(0, DISPLAY_LIMIT) + `\n… (${(s.length - DISPLAY_LIMIT).toLocaleString()} more characters — use Copy or Download for all)` : s
+  return s.length > DISPLAY_LIMIT ? s.slice(0, DISPLAY_LIMIT) + `\n… (${(s.length - DISPLAY_LIMIT).toLocaleString()} more characters. Use Copy or Download for the rest.)` : s
 }
 
 function GithubMark() {
@@ -157,13 +157,13 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-16">
-        <section className="py-10 sm:py-14">
-          <h1 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            LZW compression, <span className="text-accent">visualized.</span>
+        <section className="py-6 sm:py-8">
+          <h1 className="max-w-2xl text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+            LZW compression, <span className="text-accent">step by step.</span>
           </h1>
           <p className="mt-3 max-w-2xl text-pretty text-muted">
-            Compress text or files with the Lempel–Ziv–Welch algorithm and watch the dictionary grow, step by step.
-            Everything runs in your browser — nothing is uploaded.
+            Compress text or files with the Lempel-Ziv-Welch algorithm and see how the dictionary is built.
+            It all runs in your browser, so nothing is uploaded.
           </p>
         </section>
 
@@ -202,17 +202,20 @@ export default function App() {
             )}
           </div>
 
-          <HistoryPanel
-            items={history}
-            onPick={(item) => {
-              setMode(item.mode)
-              if (item.maxBits !== maxBits) setMaxBits(item.maxBits)
-              setRestore(item)
-              setRestoreKey((k) => k + 1)
-            }}
-            onRemove={removeHistory}
-            onClear={clearHistory}
-          />
+          <div className="space-y-6 lg:sticky lg:top-20 lg:self-start">
+            <QuickHow />
+            <HistoryPanel
+              items={history}
+              onPick={(item) => {
+                setMode(item.mode)
+                if (item.maxBits !== maxBits) setMaxBits(item.maxBits)
+                setRestore(item)
+                setRestoreKey((k) => k + 1)
+              }}
+              onRemove={removeHistory}
+              onClear={clearHistory}
+            />
+          </div>
         </div>
 
         <HowItWorks />
@@ -366,7 +369,7 @@ function CompressPanel({
               onChange={(e) => setText(e.target.value)}
               spellCheck={false}
               placeholder="Type or paste text… or drop a file here"
-              className="block h-40 w-full resize-y bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
+              className="block h-32 w-full resize-y bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
             />
           )}
           {fileError && <p role="alert" className="border-t border-line bg-danger-soft px-4 py-2 text-sm text-danger">{fileError}</p>}
@@ -386,13 +389,13 @@ function CompressPanel({
         <Stat label="Output" value={formatBytes(result.packedBytes)} hint="Packed codes, without the 14-byte file header" />
         <Stat
           label="Saved"
-          value={result.bytes.length ? `${(saving * 100).toFixed(1)}%` : '—'}
+          value={result.bytes.length ? `${(saving * 100).toFixed(1)}%` : '-'}
           tone={result.bytes.length ? (saving > 0 ? 'ok' : 'warn') : undefined}
-          hint="Short inputs often get bigger — LZW needs repetition to win"
+          hint="Short inputs often get bigger. LZW needs repeated text to save space."
         />
         <Stat label="Codes" value={result.codes.length.toLocaleString()} />
         <Stat label="New entries" value={entries.toLocaleString()} />
-        <Stat label="Last code" value={result.codes.length ? `${codeWidth(result.codes.length - 1, maxBits)} bits` : '—'} hint="Width of the last code written" />
+        <Stat label="Last code" value={result.codes.length ? `${codeWidth(result.codes.length - 1, maxBits)} bits` : '-'} hint="Width of the last code written" />
       </div>
 
       <Card className="overflow-hidden">
@@ -435,7 +438,7 @@ function CompressPanel({
         </pre>
         <p className="border-t border-line px-4 py-2 text-xs text-faint">
           {format === 'binary' && 'Each group is one code. Codes start at 9 bits and grow as the dictionary fills up.'}
-          {format === 'decimal' && 'Codes 0–255 are single bytes; 256 and up are dictionary entries.'}
+          {format === 'decimal' && 'Codes 0-255 are single bytes; 256 and up are dictionary entries.'}
           {(format === 'hex' || format === 'base64') && `The complete .lzw file: ${HEADER_BYTES}-byte header + packed codes. Paste it into Decompress to get the original back.`}
         </p>
       </Card>
@@ -550,7 +553,7 @@ function DecompressPanel({
             onChange={(e) => setText(e.target.value)}
             spellCheck={false}
             placeholder="Paste binary codes (001010100 001001111 …), decimal codes (84 79 66 …) or Base64 of a .lzw file"
-            className="block h-40 w-full resize-y bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
+            className="block h-32 w-full resize-y bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
           />
         )}
       </Card>
@@ -602,7 +605,7 @@ function DecompressPanel({
           ) : ok.text != null ? (
             clip(ok.text)
           ) : (
-            <span className="text-muted">Binary data ({formatBytes(ok.data.length)}) — use Download to save it.</span>
+            <span className="text-muted">Binary data ({formatBytes(ok.data.length)}). Use Download to save it.</span>
           )}
         </pre>
       </Card>
@@ -626,7 +629,7 @@ function HistoryPanel({
   const [q, setQ] = useState('')
   const shown = q ? items.filter((i) => (i.input + ' ' + i.preview).toLowerCase().includes(q.toLowerCase())) : items
   return (
-    <aside className="lg:sticky lg:top-20 lg:self-start">
+    <aside>
       <Card className="overflow-hidden">
         <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
           <h2 className="flex items-center gap-2 text-sm font-medium">
@@ -645,7 +648,7 @@ function HistoryPanel({
             </label>
           </div>
         )}
-        <ul className="max-h-[60vh] overflow-y-auto">
+        <ul className="max-h-[40vh] overflow-y-auto">
           {items.length === 0 && (
             <li className="px-4 py-6 text-center text-sm text-faint">
               Nothing saved yet. Copy, download or bookmark a result to keep it here. Stored only in this browser.
@@ -678,6 +681,35 @@ function HistoryPanel({
 
 // ------------------------------------------------------------------------------------------------
 
+function QuickHow() {
+  const steps = [
+    ['Start', 'The dictionary holds all 256 single bytes (codes 0-255).'],
+    ['Grow', 'Extend the current string while it is still in the dictionary.'],
+    ['Emit', 'When it is new, output the known part and add the longer string as the next code.'],
+    ['Decode', 'The decoder rebuilds the same dictionary from the codes alone.'],
+  ]
+  return (
+    <Card className="p-4">
+      <h2 className="text-sm font-medium">How it works</h2>
+      <ol className="mt-3 space-y-2.5">
+        {steps.map(([t, d], i) => (
+          <li key={t} className="flex gap-3 text-sm">
+            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft font-mono text-[11px] font-semibold text-accent-text">
+              {i + 1}
+            </span>
+            <span className="text-muted">
+              <span className="font-medium text-fg">{t}.</span> {d}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <a href="#how" className="mt-3 inline-block text-sm font-medium text-accent hover:underline">
+        More details
+      </a>
+    </Card>
+  )
+}
+
 function HowItWorks() {
   return (
     <section id="how" className="mt-16 scroll-mt-20">
@@ -686,7 +718,7 @@ function HowItWorks() {
         {[
           {
             t: '1 · Start with every byte',
-            d: 'The dictionary begins with the 256 possible bytes, codes 0–255. Text is turned into UTF-8 bytes first, so any language or emoji works.',
+            d: 'The dictionary begins with the 256 possible bytes, codes 0-255. Text is turned into UTF-8 bytes first, so any language or emoji works.',
           },
           {
             t: '2 · Grow the longest match',
@@ -694,7 +726,7 @@ function HowItWorks() {
           },
           {
             t: '3 · Decode without the dictionary',
-            d: 'The decoder rebuilds the exact same dictionary from the codes alone — nothing extra is stored. Repeated text becomes single codes, which is where the saving comes from.',
+            d: 'The decoder rebuilds the exact same dictionary from the codes alone, so nothing extra is stored. Repeated text becomes single codes, which is where the saving comes from.',
           },
         ].map((x) => (
           <Card key={x.t} className="p-5">
@@ -707,14 +739,14 @@ function HowItWorks() {
         <Card className="p-5 text-sm leading-relaxed text-muted">
           <h3 className="font-medium text-fg">Variable-width codes</h3>
           <p className="mt-2">
-            Codes start at 9 bits and grow by one bit each time the dictionary doubles, up to the max width you choose (9–16 bits). When the
+            Codes start at 9 bits and grow by one bit each time the dictionary doubles, up to the max width you choose (9-16 bits). When the
             dictionary is full it is frozen and existing codes keep being used.
           </p>
         </Card>
         <Card className="p-5 text-sm leading-relaxed text-muted">
           <h3 className="font-medium text-fg">Why small inputs get bigger</h3>
           <p className="mt-2">
-            Every code is at least 9 bits, but a plain byte is 8. LZW only wins once the text repeats itself — try a long paragraph or a log file
+            Every code is at least 9 bits, but a plain byte is 8. LZW only wins once the text repeats itself. Try a long paragraph or a log file
             and watch the “Saved” number climb.
           </p>
         </Card>
