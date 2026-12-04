@@ -638,7 +638,7 @@ function HistoryPanel({
         </div>
         {items.length > 0 && (
           <div className="border-b border-line px-3 py-2">
-            <label className="flex items-center gap-2 rounded-lg bg-surface-2 px-2.5 py-1.5">
+            <label className="flex items-center gap-2 rounded-lg bg-surface-2 px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-ring">
               <Search className="size-3.5 text-faint" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search history"
                 className="w-full bg-transparent text-sm outline-none placeholder:text-faint" />

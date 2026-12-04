@@ -92,6 +92,14 @@ body {
   border-radius: 6px;
 }
 
+/* Full-width fields and scroll areas sit inside clipped cards: draw their focus ring inside, so no side gets cut off. */
+textarea:focus-visible,
+pre:focus-visible,
+[data-inset-focus]:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
 ::selection {
   background: color-mix(in oklab, var(--accent) 35%, transparent);
 }
