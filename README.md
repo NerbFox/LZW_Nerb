@@ -124,7 +124,8 @@ List the ready features here:
     - Some of the functions above are getting the data from the backend and sending the data to the backend. compressAscii and decompressBinary are using fetch to send the data ASCII text or binary to the backend and get the result from the backend.
 
 ## Project Status
-Project is: _complete_ 
+Project is: _v1 complete; v2 rework planned_ — the v1 backend/database is currently offline (timeouts).
+See [IMPROVEMENT-PLAN.md](./IMPROVEMENT-PLAN.md) for the v2 plan (client-side app, no database, step-by-step visualizer, tests, CI/CD).
 
 
 ## Room for Improvement
