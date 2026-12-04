@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LZW Nerb — LZW compression, visualized</title>
+    <meta
+      name="description"
+      content="Compress and decompress text or files with the Lempel–Ziv–Welch (LZW) algorithm and watch the dictionary grow step by step. Free, open source, runs entirely in your browser."
+    />
+    <meta name="author" content="Nigel Sahl" />
+    <link rel="canonical" href="https://lzw-nerb.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LZW Nerb — LZW compression, visualized" />
+    <meta property="og:description" content="Compress text or files with LZW and watch the dictionary grow, step by step. Runs in your browser." />
+    <meta property="og:url" content="https://lzw-nerb.vercel.app/" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "LZW Nerb",
+        "url": "https://lzw-nerb.vercel.app/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Interactive LZW compression studio and visualizer that runs fully in the browser.",
+        "author": { "@type": "Person", "name": "Nigel Sahl", "url": "https://github.com/NerbFox" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script>
+      // Apply the saved theme before first paint (no flash).
+      ;(function () {
+        try {
+          var t = localStorage.getItem('lzw-nerb:theme') || 'system'
+          var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <noscript>LZW Nerb needs JavaScript: the compression runs in your browser.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
