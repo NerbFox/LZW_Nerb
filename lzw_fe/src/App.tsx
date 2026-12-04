@@ -157,53 +157,54 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-16">
-        <section className="py-6 sm:py-8">
-          <h1 className="max-w-2xl text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-            LZW compression, <span className="text-accent">step by step.</span>
-          </h1>
-          <p className="mt-3 max-w-2xl text-pretty text-muted">
-            Compress text or files with the Lempel-Ziv-Welch algorithm and see how the dictionary is built.
-            It all runs in your browser, so nothing is uploaded.
-          </p>
+        <section className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 py-5">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
+              LZW compression, <span className="text-accent">step by step.</span>
+            </h1>
+            <p className="mt-1 text-sm text-muted">
+              Lempel-Ziv-Welch in your browser. See how the dictionary is built. Nothing is uploaded.
+            </p>
+          </div>
         </section>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-          <div className="min-w-0 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <Segmented
-                label="Mode"
-                value={mode}
-                onChange={setMode}
-                options={[
-                  { value: 'compress', label: 'Compress' },
-                  { value: 'decompress', label: 'Decompress' },
-                ]}
-              />
-              <label className="flex items-center gap-2 text-sm text-muted" title="Largest code size. Bigger = larger dictionary (better for long inputs).">
-                Max code width
-                <select
-                  value={maxBits}
-                  onChange={(e) => setMaxBits(Number(e.target.value))}
-                  className="rounded-lg border border-line bg-surface px-2 py-1 font-mono text-sm text-fg"
-                >
-                  {Array.from({ length: MAX_BITS_LIMIT - MIN_BITS + 1 }, (_, i) => MIN_BITS + i).map((b) => (
-                    <option key={b} value={b}>
-                      {b} bits ({(2 ** b).toLocaleString()} entries)
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-
-            {mode === 'compress' ? (
-              <CompressPanel key={`c${restoreKey}`} maxBits={maxBits} onSave={addHistory} initial={restore?.mode === 'compress' ? restore.input : null} />
-            ) : (
-              <DecompressPanel key={`d${restoreKey}`} maxBits={maxBits} onSave={addHistory} initial={restore?.mode === 'decompress' ? restore.input : null} />
-            )}
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Segmented
+              label="Mode"
+              value={mode}
+              onChange={setMode}
+              options={[
+                { value: 'compress', label: 'Compress' },
+                { value: 'decompress', label: 'Decompress' },
+              ]}
+            />
+            <label className="flex items-center gap-2 text-sm text-muted" title="Largest code size. Bigger = larger dictionary (better for long inputs).">
+              Max code width
+              <select
+                value={maxBits}
+                onChange={(e) => setMaxBits(Number(e.target.value))}
+                className="rounded-lg border border-line bg-surface px-2 py-1 font-mono text-sm text-fg"
+              >
+                {Array.from({ length: MAX_BITS_LIMIT - MIN_BITS + 1 }, (_, i) => MIN_BITS + i).map((b) => (
+                  <option key={b} value={b}>
+                    {b} bits ({(2 ** b).toLocaleString()} entries)
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
 
-          <div className="space-y-6 lg:sticky lg:top-20 lg:self-start">
-            <QuickHow />
+          {mode === 'compress' ? (
+            <CompressPanel key={`c${restoreKey}`} maxBits={maxBits} onSave={addHistory} initial={restore?.mode === 'compress' ? restore.input : null} />
+          ) : (
+            <DecompressPanel key={`d${restoreKey}`} maxBits={maxBits} onSave={addHistory} initial={restore?.mode === 'decompress' ? restore.input : null} />
+          )}
+        </div>
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <HowItWorks />
+          <div className="lg:pt-14">
             <HistoryPanel
               items={history}
               onPick={(item) => {
@@ -211,6 +212,7 @@ export default function App() {
                 if (item.maxBits !== maxBits) setMaxBits(item.maxBits)
                 setRestore(item)
                 setRestoreKey((k) => k + 1)
+                window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
               onRemove={removeHistory}
               onClear={clearHistory}
@@ -218,7 +220,6 @@ export default function App() {
           </div>
         </div>
 
-        <HowItWorks />
       </main>
 
       <footer className="border-t border-line">
@@ -315,9 +316,10 @@ function CompressPanel({
 
   return (
     <>
-      <Card className="overflow-hidden">
+      <div className="grid gap-4 lg:grid-cols-2">
+      <Card className="flex flex-col overflow-hidden">
         <div
-          className={`relative ${dragging ? 'ring-2 ring-accent ring-inset' : ''}`}
+          className={`relative flex flex-1 flex-col ${dragging ? 'ring-2 ring-accent ring-inset' : ''}`}
           onDragOver={(e) => {
             e.preventDefault()
             setDragging(true)
@@ -353,7 +355,7 @@ function CompressPanel({
           </div>
 
           {file ? (
-            <div className="flex items-center justify-between gap-3 px-4 py-6">
+            <div className="flex min-h-52 flex-1 items-center justify-between gap-3 px-4 py-6">
               <div className="min-w-0">
                 <div className="truncate font-medium">{file.name}</div>
                 <div className="text-sm text-muted">{formatBytes(file.bytes.length)}</div>
@@ -369,7 +371,7 @@ function CompressPanel({
               onChange={(e) => setText(e.target.value)}
               spellCheck={false}
               placeholder="Type or paste text… or drop a file here"
-              className="block h-32 w-full resize-y bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
+              className="block min-h-52 w-full flex-1 resize-none bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
             />
           )}
           {fileError && <p role="alert" className="border-t border-line bg-danger-soft px-4 py-2 text-sm text-danger">{fileError}</p>}
@@ -384,21 +386,7 @@ function CompressPanel({
         </div>
       </Card>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-        <Stat label="Input" value={formatBytes(result.bytes.length)} />
-        <Stat label="Output" value={formatBytes(result.packedBytes)} hint="Packed codes, without the 14-byte file header" />
-        <Stat
-          label="Saved"
-          value={result.bytes.length ? `${(saving * 100).toFixed(1)}%` : '-'}
-          tone={result.bytes.length ? (saving > 0 ? 'ok' : 'warn') : undefined}
-          hint="Short inputs often get bigger. LZW needs repeated text to save space."
-        />
-        <Stat label="Codes" value={result.codes.length.toLocaleString()} />
-        <Stat label="New entries" value={entries.toLocaleString()} />
-        <Stat label="Last code" value={result.codes.length ? `${codeWidth(result.codes.length - 1, maxBits)} bits` : '-'} hint="Width of the last code written" />
-      </div>
-
-      <Card className="overflow-hidden">
+      <Card className="flex flex-col overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5">
           <Segmented
             size="sm"
@@ -433,7 +421,7 @@ function CompressPanel({
             </Button>
           </div>
         </div>
-        <pre className="max-h-64 min-h-24 overflow-auto whitespace-pre-wrap break-words px-4 py-3 font-mono text-sm leading-relaxed text-fg">
+        <pre className="h-52 flex-1 overflow-auto whitespace-pre-wrap break-words px-4 py-3 font-mono text-sm leading-relaxed text-fg">
           {output ? clip(output) : <span className="text-faint">The compressed result appears here.</span>}
         </pre>
         <p className="border-t border-line px-4 py-2 text-xs text-faint">
@@ -442,6 +430,21 @@ function CompressPanel({
           {(format === 'hex' || format === 'base64') && `The complete .lzw file: ${HEADER_BYTES}-byte header + packed codes. Paste it into Decompress to get the original back.`}
         </p>
       </Card>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <Stat label="Input" value={formatBytes(result.bytes.length)} />
+        <Stat label="Output" value={formatBytes(result.packedBytes)} hint="Packed codes, without the 14-byte file header" />
+        <Stat
+          label="Saved"
+          value={result.bytes.length ? `${(saving * 100).toFixed(1)}%` : '-'}
+          tone={result.bytes.length ? (saving > 0 ? 'ok' : 'warn') : undefined}
+          hint="Short inputs often get bigger. LZW needs repeated text to save space."
+        />
+        <Stat label="Codes" value={result.codes.length.toLocaleString()} />
+        <Stat label="New entries" value={entries.toLocaleString()} />
+        <Stat label="Last code" value={result.codes.length ? `${codeWidth(result.codes.length - 1, maxBits)} bits` : '-'} hint="Width of the last code written" />
+      </div>
 
       {result.bytes.length > 0 &&
         (result.bytes.length <= VISUALIZER_LIMIT ? (
@@ -500,7 +503,8 @@ function DecompressPanel({
 
   return (
     <>
-      <Card className="overflow-hidden">
+      <div className="grid gap-4 lg:grid-cols-2">
+      <Card className="flex flex-col overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5">
           <label htmlFor="decompress-input" className="text-sm font-medium">
             Compressed input
@@ -537,7 +541,7 @@ function DecompressPanel({
           </div>
         </div>
         {file ? (
-          <div className="flex items-center justify-between gap-3 px-4 py-6">
+          <div className="flex min-h-52 flex-1 items-center justify-between gap-3 px-4 py-6">
             <div className="min-w-0">
               <div className="truncate font-medium">{file.name}</div>
               <div className="text-sm text-muted">{formatBytes(file.bytes.length)}</div>
@@ -553,18 +557,12 @@ function DecompressPanel({
             onChange={(e) => setText(e.target.value)}
             spellCheck={false}
             placeholder="Paste binary codes (001010100 001001111 …), decimal codes (84 79 66 …) or Base64 of a .lzw file"
-            className="block h-32 w-full resize-y bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
+            className="block min-h-52 w-full flex-1 resize-none bg-transparent px-4 py-3 font-mono text-sm leading-relaxed outline-none placeholder:text-faint"
           />
         )}
       </Card>
 
-      {result && 'error' in result && (
-        <p role="alert" className="rounded-xl border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
-          {result.error}
-        </p>
-      )}
-
-      <Card className="overflow-hidden">
+      <Card className="flex flex-col overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2.5">
           <div className="text-sm font-medium">
             Original{' '}
@@ -599,7 +597,7 @@ function DecompressPanel({
             </Button>
           </div>
         </div>
-        <pre className="max-h-80 min-h-24 overflow-auto whitespace-pre-wrap break-words px-4 py-3 font-mono text-sm leading-relaxed">
+        <pre className="h-52 flex-1 overflow-auto whitespace-pre-wrap break-words px-4 py-3 font-mono text-sm leading-relaxed">
           {!ok ? (
             <span className="text-faint">The original text appears here.</span>
           ) : ok.text != null ? (
@@ -609,6 +607,13 @@ function DecompressPanel({
           )}
         </pre>
       </Card>
+      </div>
+
+      {result && 'error' in result && (
+        <p role="alert" className="rounded-xl border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
+          {result.error}
+        </p>
+      )}
     </>
   )
 }
@@ -681,38 +686,9 @@ function HistoryPanel({
 
 // ------------------------------------------------------------------------------------------------
 
-function QuickHow() {
-  const steps = [
-    ['Start', 'The dictionary holds all 256 single bytes (codes 0-255).'],
-    ['Grow', 'Extend the current string while it is still in the dictionary.'],
-    ['Emit', 'When it is new, output the known part and add the longer string as the next code.'],
-    ['Decode', 'The decoder rebuilds the same dictionary from the codes alone.'],
-  ]
-  return (
-    <Card className="p-4">
-      <h2 className="text-sm font-medium">How it works</h2>
-      <ol className="mt-3 space-y-2.5">
-        {steps.map(([t, d], i) => (
-          <li key={t} className="flex gap-3 text-sm">
-            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft font-mono text-[11px] font-semibold text-accent-text">
-              {i + 1}
-            </span>
-            <span className="text-muted">
-              <span className="font-medium text-fg">{t}.</span> {d}
-            </span>
-          </li>
-        ))}
-      </ol>
-      <a href="#how" className="mt-3 inline-block text-sm font-medium text-accent hover:underline">
-        More details
-      </a>
-    </Card>
-  )
-}
-
 function HowItWorks() {
   return (
-    <section id="how" className="mt-16 scroll-mt-20">
+    <section id="how" className="min-w-0 scroll-mt-20">
       <h2 className="text-2xl font-semibold tracking-tight">How LZW works</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {[
