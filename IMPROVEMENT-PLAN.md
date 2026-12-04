@@ -1,6 +1,6 @@
 # LZW Nerb: improvement plan
 
-Status: **v2 implemented on branch `v2`** (4 Dec 2026): client-only app, see README. Remaining manual steps: delete the Vercel project `lzw-nerb-be`, delete/rotate the MongoDB Atlas user and cluster.
+Status: **v2 live on main** (4 Dec 2026): client-only app, see README. Remaining manual steps: delete the Vercel project `lzw-nerb-be`, delete/rotate the MongoDB Atlas user and cluster.
 
 Original review (4 Dec 2026): the live app worked only half: the page loaded, but the backend timed out.
 Goal: turn this into a small, polished, fast portfolio piece (it shows the author's name, so it should look good).
