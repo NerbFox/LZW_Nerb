@@ -1,7 +1,7 @@
 /**
- * LZW (Lempel–Ziv–Welch) over bytes, with variable-width codes.
+ * LZW (Lempel-Ziv-Welch) over bytes, with variable-width codes.
  *
- * - The dictionary starts with the 256 single bytes (codes 0–255); new entries get 256, 257, …
+ * - The dictionary starts with the 256 single bytes (codes 0-255); new entries get 256, 257, …
  * - When the dictionary reaches 2^maxBits entries it is frozen (no new entries, codes keep working).
  * - Code width for the i-th emitted code depends only on i, so encoder and decoder always agree:
  *   when code i is written the encoder's dictionary has min(256 + i, 2^maxBits) entries, so every
@@ -104,7 +104,7 @@ export function decodeCodes(codes: readonly number[], maxBits: number = DEFAULT_
   let prev = codes[0]
   check(prev, 0)
   if (prev > 255) {
-    throw new LzwError(`Code #1 is ${prev}, but the first code must be a single byte (0–255).`)
+    throw new LzwError(`Code #1 is ${prev}, but the first code must be a single byte (0-255).`)
   }
   write(prev)
 
