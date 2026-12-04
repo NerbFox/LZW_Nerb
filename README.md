@@ -1,7 +1,7 @@
 # LZW Nerb
 
-**LZW compression, visualized.** Compress and decompress text or files with the Lempel–Ziv–Welch algorithm and watch the
-dictionary grow, step by step. Everything runs in your browser — nothing is uploaded.
+**LZW compression, step by step.** Compress and decompress text or files with the Lempel-Ziv-Welch algorithm and see how
+the dictionary is built. It all runs in your browser, so nothing is uploaded.
 
 **Live:** https://lzw-nerb.vercel.app
 
@@ -12,7 +12,7 @@ dictionary grow, step by step. Everything runs in your browser — nothing is up
 ## Features
 
 - **Compress** text (any language and emoji, via UTF-8) or any file up to 10 MB; results update as you type.
-- **Decompress** binary codes, decimal codes, or Base64 / `.lzw` files — the input format is detected automatically.
+- **Decompress** binary codes, decimal codes, or Base64 / `.lzw` files. The input format is detected automatically.
 - **Step-by-step visualizer**: play, pause, step, speed; the current string and next byte are highlighted, the algorithm line
   lights up, and output codes and new dictionary entries appear as they are created.
 - **Real compression**: variable-width codes (9 → up to 16 bits), packed into a `.lzw` file you can download and open again.
@@ -22,7 +22,7 @@ dictionary grow, step by step. Everything runs in your browser — nothing is up
 
 ## How LZW works
 
-1. The dictionary starts with all 256 single bytes (codes 0–255).
+1. The dictionary starts with all 256 single bytes (codes 0-255).
 2. Read the input and keep extending the current string `w` while `w + c` is in the dictionary.
 3. When `w + c` is new: output the code for `w`, add `w + c` as the next code (256, 257, …), and continue from `c`.
 4. The decoder rebuilds the same dictionary from the codes alone. Special case: a code that is not yet in the dictionary
@@ -35,19 +35,19 @@ so encoder and decoder always agree. When the dictionary is full it is frozen.
 
 | Bytes | Content |
 |---|---|
-| 0–2 | `LZW` magic |
+| 0-2 | `LZW` magic |
 | 3 | format version (`2`) |
-| 4 | max code width in bits (9–16) |
+| 4 | max code width in bits (9-16) |
 | 5 | flags (bit 0 = input was UTF-8 text) |
-| 6–9 | original length in bytes (uint32, big-endian) |
-| 10–13 | number of codes (uint32, big-endian) |
+| 6-9 | original length in bytes (uint32, big-endian) |
+| 10-13 | number of codes (uint32, big-endian) |
 | 14… | codes, packed most-significant-bit first |
 
 ## Project structure
 
 ```
 lzw_fe/
-  src/lzw/core.ts        LZW encoder/decoder, bit packing, .lzw container, visualizer trace (no UI code — reusable)
+  src/lzw/core.ts        LZW encoder/decoder, bit packing, .lzw container, visualizer trace (no UI code, reusable)
   src/lzw/formats.ts     binary / decimal / hex / Base64 text formats and input parsing
   src/lzw/core.test.ts   unit + property-based tests (fast-check: random bytes, unicode, repetitive data)
   src/components/        UI building blocks (Button, Card, Segmented tabs, Stat, CopyButton) and the Visualizer

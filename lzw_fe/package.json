@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Interactive LZW compression studio and visualizer — runs fully in the browser",
+  "description": "LZW compression and step-by-step viewer that runs in the browser",
   "author": "Nigel Sahl",
   "license": "MIT",
   "engines": {
